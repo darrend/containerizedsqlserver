@@ -33,7 +33,7 @@ for db in $dbs; do
     for sqlfile in $(ls "$sql_dir"/*.sql 2>/dev/null | sort); do
         found_files=1
         echo "Running $sqlfile against $db..."
-        $sqlcmd_path -d "$db" -i "$sqlfile"
+        $sqlcmd_path -d "$db" -i "$sqlfile" -b -m 1
         if [ $? -ne 0 ]; then
             echo "Error running $sqlfile"
             exit 1
